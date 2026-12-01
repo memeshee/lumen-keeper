@@ -100,21 +100,21 @@ export class Overlays {
   }
 
   drawGameOver(ctx, world, time) {
-    dim(ctx, 0.66);
+    dim(ctx, 0.6);
     const cx = VIEW.width / 2;
-    const panelW = 700;
-    const panelH = 452;
+    const panelW = 860;
+    const panelH = 512;
     const px = cx - panelW / 2;
-    const py = 118;
+    const py = 104;
 
     ctx.save();
-    ctx.fillStyle = 'rgba(6,9,22,0.86)';
-    ctx.strokeStyle = 'rgba(255,120,96,0.55)';
-    ctx.lineWidth = 2;
-    ctx.shadowColor = 'rgba(255,90,70,0.35)';
-    ctx.shadowBlur = 40;
+    ctx.fillStyle = 'rgba(6,9,22,0.92)';
+    ctx.strokeStyle = 'rgba(255,126,100,0.7)';
+    ctx.lineWidth = 2.4;
+    ctx.shadowColor = 'rgba(255,90,70,0.4)';
+    ctx.shadowBlur = 52;
     ctx.beginPath();
-    ctx.roundRect(px, py, panelW, panelH, 18);
+    ctx.roundRect(px, py, panelW, panelH, 20);
     ctx.fill();
     ctx.stroke();
     ctx.restore();
@@ -123,44 +123,44 @@ export class Overlays {
     ctx.save();
     const filament = ctx.createLinearGradient(px + 40, 0, px + panelW - 40, 0);
     filament.addColorStop(0, 'rgba(255,120,90,0)');
-    filament.addColorStop(0.5, 'rgba(255,190,120,0.85)');
+    filament.addColorStop(0.5, 'rgba(255,196,128,0.95)');
     filament.addColorStop(1, 'rgba(255,120,90,0)');
     ctx.fillStyle = filament;
-    ctx.fillRect(px + 40, py + 1, panelW - 80, 2);
+    ctx.fillRect(px + 40, py + 1, panelW - 80, 3);
     ctx.restore();
 
-    centerText(ctx, 'THE LIGHT GOES OUT', cx, py + 66, 46, '#ff9a7a', 700, 4, FONTS.display);
-    centerText(ctx, 'F I N A L   S C O R E', cx, py + 132, 16, 'rgba(255,214,150,0.7)', 600, 6, FONTS.hud);
+    centerText(ctx, 'THE LIGHT GOES OUT', cx, py + 68, 54, '#ff9a7a', 700, 4, FONTS.display);
+    centerText(ctx, 'F I N A L   S C O R E', cx, py + 140, 19, 'rgba(255,214,150,0.78)', 600, 6, FONTS.hud);
 
     ctx.save();
-    ctx.font = `700 96px ${FONTS.hud}`;
+    ctx.font = `700 132px ${FONTS.hud}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = COLORS.hud;
-    ctx.shadowColor = 'rgba(255,190,90,0.5)';
-    ctx.shadowBlur = 28;
-    ctx.fillText(String(world.ledger.score).padStart(6, '0'), cx, py + 210);
+    ctx.shadowColor = 'rgba(255,190,90,0.6)';
+    ctx.shadowBlur = 34;
+    ctx.fillText(String(world.ledger.score).padStart(6, '0'), cx, py + 232);
     ctx.restore();
 
     ctx.save();
-    ctx.strokeStyle = 'rgba(255,190,130,0.22)';
-    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = 'rgba(255,190,130,0.26)';
+    ctx.lineWidth = 1.4;
     ctx.beginPath();
-    ctx.moveTo(px + 90, py + 272);
-    ctx.lineTo(px + panelW - 90, py + 272);
+    ctx.moveTo(px + 84, py + 312);
+    ctx.lineTo(px + panelW - 84, py + 312);
     ctx.stroke();
     ctx.restore();
 
-    centerText(ctx, `WAVE REACHED   ${String(world.wave).padStart(2, '0')}`, cx, py + 306, 22, 'rgba(255,243,217,0.86)', 600, 2, FONTS.hud);
+    centerText(ctx, `WAVE REACHED   ${String(world.wave).padStart(2, '0')}`, cx, py + 352, 30, 'rgba(255,243,217,0.94)', 700, 2, FONTS.hud);
     const isBest = world.ledger.score >= world.ledger.best && world.ledger.score > 0;
     centerText(
       ctx,
       isBest ? 'NEW BEST' : `BEST   ${String(world.ledger.best).padStart(6, '0')}`,
       cx,
-      py + 344,
-      20,
-      isBest ? '#9ff0c8' : 'rgba(255,227,180,0.6)',
-      600,
+      py + 398,
+      26,
+      isBest ? '#9ff0c8' : 'rgba(255,227,180,0.7)',
+      700,
       2,
       FONTS.hud,
     );
@@ -168,7 +168,7 @@ export class Overlays {
     const pulse = 0.55 + 0.45 * Math.sin(time * 3.6);
     ctx.save();
     ctx.globalAlpha = pulse;
-    centerText(ctx, 'PRESS  R  TO RESTART', cx, py + 404, 26, '#ffd489', 700, 5, FONTS.hud);
+    centerText(ctx, 'PRESS  R  TO RESTART', cx, py + 464, 34, '#ffd489', 700, 5, FONTS.hud);
     ctx.restore();
   }
 
